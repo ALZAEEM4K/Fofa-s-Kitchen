@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطبخ فوفا | فن الأكل البيتي الفاخر</title>
+    
+    <!-- Preload Hero Image for faster first paint -->
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d4af37; /* لون ذهبي فخم */
+            --secondary-color: #800020; /* لون عنابي عميق */
+            --dark-bg: #1a1a1a; /* خلفية داكنة */
+            --light-bg: #f9f6f0; /* خلفية كريمي */
+            --text-dark: #2c2c2c;
+            --text-light: #f9f6f0;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Amiri', serif;
+        }
+
+        /* ----- Navbar ----- */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(26, 26, 26, 0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-color);
+        }
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary-color); transform: translateY(-2px); }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .burger {
+            display: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.8rem;
+            z-index: 1001;
+        }
+
+        /* ----- Hero Section ----- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            animation: heroZoom 20s infinite alternate;
+        }
+        @keyframes heroZoom {
+            from { background-size: 100% auto; }
+            to { background-size: 120% auto; }
+        }
+        .hero h1 {
+            font-size: 6rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            animation: fadeInDown 1.5s ease;
+        }
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            animation: fadeInUp 1.5s ease;
+        }
+        .cta-btn {
+            padding: 1.2rem 2.5rem;
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            animation: bounce 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; right: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        .cta-btn:hover {
+            color: var(--dark-bg);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+        .cta-btn:hover::before { right: 0; }
+
+        /* ----- Sections General ----- */
+        section {
+            padding: 6rem 10%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* ----- Offers ----- */
+        .offers {
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+        .offers .section-title { color: var(--primary-color); }
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .offer-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+        .offer-card:hover {
+            transform: translateY(-15px);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .offer-card:hover::before { height: 100%; }
+        .offer-icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 1.5rem; transition: var(--transition); }
+        .offer-card:hover .offer-icon { transform: scale(1.1) rotate(5deg); }
+
+        /* ----- Menu ----- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--secondary-color);
+            color: var(--text-light);
+            box-shadow: 0 10px 20px rgba(128, 0, 32, 0.3);
+            transform: translateY(-3px);
+        }
+        .menu-content {
+            display: none;
+            animation: fadeIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .menu-content.active { display: block; }
+        
+        .menu-category {
+            margin-bottom: 4rem;
+        }
+        .menu-category h3 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 1rem;
+        }
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .menu-item {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-right: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        .menu-item:hover {
+            transform: translateX(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+        .menu-item h4 { color: var(--text-dark); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--secondary-color); }
+        .menu-item p { color: #666; font-size: 1rem; }
+
+        /* ----- Gallery ----- */
+        .gallery {
+            background: var(--light-bg);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 1/1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.15) rotate(2deg);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(128, 0, 32, 0.9), transparent);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: var(--primary-color); font-size: 2.5rem; transform: translateY(20px); transition: transform 0.4s ease; }
+        .gallery-item:hover .gallery-overlay i { transform: translateY(0); }
+
+        /* ----- Contact & Footer ----- */
+        .contact {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            text-align: center;
+            position: relative;
+        }
+        .contact .section-title { color: var(--primary-color); }
+        .contact-info p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+        .contact-info i {
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-10px) rotate(360deg);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ----- Floating Action Button (FAB) ----- */
+        .fab-container {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 999;
+        }
+        .fab-main {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 2;
+            position: relative;
+        }
+        .fab-main:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+        .fab-main.active {
+            transform: rotate(135deg);
+            background: var(--dark-bg);
+        }
+        .fab-options {
+            position: absolute;
+            bottom: 70px;
+            left: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fab-options.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .fab-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .fab-options.active .fab-option {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .fab-options.active .fab-option:nth-child(1) { transition-delay: 0.1s; }
+        .fab-options.active .fab-option:nth-child(2) { transition-delay: 0.2s; }
+        .fab-options.active .fab-option:nth-child(3) { transition-delay: 0.3s; }
+
+        .fab-option.whatsapp { background: #25d366; }
+        .fab-option.facebook { background: #1877f2; }
+        .fab-option.call { background: #34b53e; } /* لون مكالمة أخضر فاتح */
+
+        /* ----- Footer & Developer Credit ----- */
+        footer {
+            background: #111;
+            color: #666;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .dev-credit-container {
+            margin-top: 1.5rem;
+        }
+        .dev-credit {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.6rem 1.5rem;
+            border: 1px solid #333;
+            border-radius: 50px;
+            color: #555;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.02);
+        }
+        .dev-credit i { font-size: 0.9rem; }
+        .dev-credit:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ----- Animations ----- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-80px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-15px);} 60% {transform: translateY(-7px);} }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(26, 26, 26, 0.98);
+                backdrop-filter: blur(15px);
+                width: 100%;
+                height: 100vh;
+                align-items: center;
+                justify-content: center;
+                transition: right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                gap: 2rem;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.5rem; }
+            .burger { display: block; transition: var(--transition); }
+            .burger.active { color: var(--primary-color); }
+            .hero h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.3rem; }
+            section { padding: 4rem 5%; }
+            .section-title { font-size: 2.5rem; }
+            .fab-container { bottom: 20px; left: 20px; }
+            .fab-main { width: 55px; height: 55px; font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="logo-container">
+            <img src="logo.jpg" alt="مطبخ فوفا" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text" style="font-size: 1.8rem;">مطبخ فوفا</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="toggleMenu()">الرئيسية</a></li>
+            <li><a href="#offers" onclick="toggleMenu()">عروضنا</a></li>
+            <li><a href="#menu" onclick="toggleMenu()">قائمة الطعام</a></li>
+            <li><a href="#gallery" onclick="toggleMenu()">أجواء المطعم</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">تواصل معنا</a></li>
+        </ul>
+        <div class="burger" id="burger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="home">
+        <h1>مطبخ فوفا</h1>
+        <p>فن الأكل البيتي الفاخر.. طعم يليق بذوقك الرفيع</p>
+        <a href="#menu" class="cta-btn">اكتشف قائمة الطعام</a>
+    </header>
+
+    <!-- Offers -->
+    <section class="offers reveal" id="offers">
+        <h2 class="section-title">عروضنا المميزة</h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <i class="fas fa-truck-fast offer-icon"></i>
+                <h3>توصيل سريع</h3>
+                <p>أكلك البيتي يوصل لحد باب بيتك سخن وطازة في ميعاده!</p>
+            </div>
+            <div class="offer-card">
+                <i class="fas fa-utensils offer-icon"></i>
+                <h3>وجبات عائلية</h3>
+                <p>عروض خاصة للعائلات والمناسبات تضم النوعية والكمية اللي تفرحك.</p>
+            </div>
+            <div class="offer-card">
+                <i class="fas fa-star offer-icon"></i>
+                <h3>جودة بلا تنازل</h3>
+                <p>مكونات طازجة 100% وتحضير بيتم بنظافة وجودة عشان عيلتك تستاهل.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu reveal" id="menu">
+        <h2 class="section-title">قائمة الطعام</h2>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'ready-meals')">وجبات جاهزة</button>
+            <button class="tab-btn" onclick="openTab(event, 'home-cooking')">أكل بيتي (بالتقط)</button>
+        </div>
+
+        <!-- Ready Meals -->
+        <div id="ready-meals" class="menu-content active">
+            <!-- Chicken -->
+            <div class="menu-category">
+                <h3><i class="fas fa-drumstick-bite" style="color: var(--primary-color);"></i> وجبات الدجاج</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>وجبة الدجاج الكلاسيك</h4><p>ربع فرخة + أرز + سلطة خضراء + طحينة + عيش بلدي</p></div>
+                    <div class="menu-item"><h4>وجبة الدجاج المحمر</h4><p>ربع فرخة محمرة + أرز + خضار الموسم المشكل</p></div>
+                    <div class="menu-item"><h4>وجبة الشيش طاووق</h4><p>3 قطع شيش طاووق مشوي + أرز + سلطة خضراء + طحينة + عيش بلدي</p></div>
+                    <div class="menu-item"><h4>وجبة البانية الذهبي</h4><p>2 قطعة بانية دجاج + مكرونة + سلطة خضراء + عيش بلدي</p></div>
+                    <div class="menu-item"><h4>وجبة محشي ورق العنب</h4><p>محشي ورق عنب + ربع فرخة + سلطة خضراء</p></div>
+                    <div class="menu-item"><h4>وجبة المكرونة بالبشاميل</h4><p>قطعة مكرونة بالبشاميل + بانية دجاج + سلطة خضراء</p></div>
+                </div>
+            </div>
+
+            <!-- Meat -->
+            <div class="menu-category">
+                <h3><i class="fas fa-bacon" style="color: var(--primary-color);"></i> وجبات اللحوم والكفتة</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>وجبة الكفتة المشوية</h4><p>3 قطع كفتة مشوية + أرز + سلطة خضراء + طحينة + عيش بلدي</p></div>
+                    <div class="menu-item"><h4>وجبة اللحم مع الخضار</h4><p>3 قطع لحم مطبوخ + أرز + خضار الموسم</p></div>
+                </div>
+            </div>
+
+            <!-- Mahashi -->
+            <div class="menu-category">
+                <h3><i class="fas fa-pepper-hot" style="color: var(--primary-color);"></i> وجبات المحاشي والصواني</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>وجبة المحشي المشكل (مع الدجاج)</h4><p>محشي مشكل + ربع فرخة + سلطة خضراء</p></div>
+                    <div class="menu-item"><h4>وجبة المحشي المشكل (مع اللحم)</h4><p>محشي مشكل + 3 قطع لحم + سلطة خضراء</p></div>
+                    <div class="menu-item"><h4>وجبة محشي الكرنب</h4><p>محشي كرنب + ربع فرخة + سلطة خضراء</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Cooking -->
+        <div id="home-cooking" class="menu-content">
+            <!-- Mahashi -->
+            <div class="menu-category">
+                <h3><i class="fas fa-leaf" style="color: var(--primary-color);"></i> المحاشي</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>ورق عنب / مستوي / كوارع</h4></div>
+                    <div class="menu-item"><h4>كرنب / مستوي</h4></div>
+                    <div class="menu-item"><h4>محشي مشكل / كرب عنب مستوي</h4></div>
+                    <div class="menu-item"><h4>بطاطس محشية / ممبار / ممبار بيبيس</h4></div>
+                </div>
+            </div>
+            <!-- Tagines -->
+            <div class="menu-category">
+                <h3><i class="fas fa-bowl-rice" style="color: var(--primary-color);"></i> الطواجن والصواني</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>رقاق / مسقعة باللحمة</h4></div>
+                    <div class="menu-item"><h4>مكرونة بالبشاميل / نجرسكو</h4></div>
+                    <div class="menu-item"><h4>جلاش بالجبن / بيتزا</h4></div>
+                    <div class="menu-item"><h4>طاجن ملوخية بالطشة / باللحمة أو الفراخ</h4></div>
+                    <div class="menu-item"><h4>طاجن بامية باللحمة / عكاوي</h4></div>
+                    <div class="menu-item"><h4>طاجن لحمة بالبصل / خضار مشكل باللحمة</h4></div>
+                    <div class="menu-item"><h4>صينية بطاطس باللحمة</h4></div>
+                </div>
+            </div>
+            <!-- Meat & Grills -->
+            <div class="menu-category">
+                <h3><i class="fas fa-drumstick-bite" style="color: var(--primary-color);"></i> اللحوم والمشويات</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>شورية كوارع / كوارع / عكاوي</h4></div>
+                    <div class="menu-item"><h4>جوز حمام / فراخ محشية أو محمرة</h4></div>
+                    <div class="menu-item"><h4>فراخ مشوية / فاهيتا فراخ</h4></div>
+                    <div class="menu-item"><h4>بانية / كفتة لحمة / كفتة أرز</h4></div>
+                    <div class="menu-item"><h4>كرشة</h4></div>
+                </div>
+            </div>
+            <!-- Rice & Appetizers -->
+            <div class="menu-category">
+                <h3><i class="fas fa-wheat-awn" style="color: var(--primary-color);"></i> الأرز والفِتّة والمقبلات</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><h4>أرز معمر باللبن والقشطة / أرز بالكبد</h4></div>
+                    <div class="menu-item"><h4>فتة باللحمة / فتة لحمة بالخل والثوم</h4></div>
+                    <div class="menu-item"><h4>خضار سوتيه / كوسة / جميع أنواع الخضار</h4></div>
+                    <div class="menu-item"><h4>أرز خلطة مكسرات</h4></div>
+                    <div class="menu-item"><h4>سمبوسة جبنة / سمبوسة لحمة</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery (Services Showcase) -->
+    <section class="gallery reveal" id="gallery">
+        <h2 class="section-title">أجواء وأطباق مطبخ فوفا</h2>
+        <p style="text-align: center; margin-bottom: 3rem; color: #666; font-size: 1.1rem;">شوف تفاصيل أطباقنا وتجهيزاتنا بنفسك.. صناعة فنية بكل تفاصيلها.</p>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- JS will inject images here from 1.jpg to 35.jpg -->
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact reveal" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-info">
+            <p>جاهزون لاستقبال طلباتك واستفساراتك.. طمنا عن أكلك المفضل!</p>
+            <p style="margin-top: 1.5rem; font-size: 1.4rem; color: var(--text-light);"><i class="fas fa-phone"></i> 01069118530</p>
+        </div>
+        
+        <div class="social-links">
+            <!-- All Links Added Here -->
+            <a href="tel:01069118530" class="social-icon" title="اتصال مباشر"><i class="fas fa-phone"></i></a>
+            <a href="https://wa.me/201069118530" target="_blank" class="social-icon" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/share/1PAags3zGg/" target="_blank" class="social-icon" title="فيس بوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/fofafood66?igsh=MTNseTBrYW1iODZ2NA==" target="_blank" class="social-icon" title="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@fofafood4?_r=1&_t=ZS-98F9lpBE33i" target="_blank" class="social-icon" title="تيك توك"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </section>
+
+    <!-- Floating Action Button (FAB) Menu -->
+    <div class="fab-container">
+        <div class="fab-options" id="fabOptions">
+            <a href="tel:01069118530" class="fab-option call" title="اتصال"><i class="fas fa-phone"></i></a>
+            <a href="https://wa.me/201069118530" target="_blank" class="fab-option whatsapp" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/share/1PAags3zGg/" target="_blank" class="fab-option facebook" title="فيس بوك"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <button class="fab-main" id="fabMain" onclick="toggleFab()">
+            <i class="fas fa-share-alt" id="fabIcon"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 مطبخ فوفا جميع الحقوق محفوظة.</p>
+        <div class="dev-credit-container">
+            <a href="https://wa.me/201066472268" target="_blank" class="dev-credit">
+                <i class="fas fa-code"></i> تطوير: أنس أحمد الزعيم
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Toggle for Mobile
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burger = document.getElementById('burger');
+            navLinks.classList.toggle('active');
+            burger.classList.toggle('active');
+            
+            // Change burger icon to X
+            if(navLinks.classList.contains('active')) {
+                burger.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                burger.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+
+        // FAB Toggle
+        function toggleFab() {
+            const fabOptions = document.getElementById('fabOptions');
+            const fabMain = document.getElementById('fabMain');
+            fabOptions.classList.toggle('active');
+            fabMain.classList.toggle('active');
+        }
+
+        // Close FAB when clicking an option
+        document.querySelectorAll('.fab-option').forEach(option => {
+            option.addEventListener('click', () => {
+                if (document.getElementById('fabOptions').classList.contains('active')) {
+                    toggleFab();
+                }
+            });
+        });
+
+        // Close FAB when clicking outside
+        document.addEventListener('click', (e) => {
+            const fabContainer = document.querySelector('.fab-container');
+            const fabOptions = document.getElementById('fabOptions');
+            if (!fabContainer.contains(e.target) && fabOptions.classList.contains('active')) {
+                toggleFab();
+            }
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('navLinks');
+            const burger = document.getElementById('burger');
+            if (!navLinks.contains(e.target) && !burger.contains(e.target) && navLinks.classList.contains('active')) {
+                toggleMenu();
+            }
+        });
+
+        // Menu Tabs
+        function openTab(evt, tabName) {
+            var i, menuContent, tabBtns;
+            menuContent = document.getElementsByClassName("menu-content");
+            for (i = 0; i < menuContent.length; i++) {
+                menuContent[i].style.display = "none";
+            }
+            tabBtns = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].className = tabBtns[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Gallery Images Injection (1.jpg to 35.jpg) with Lazy Loading
+        const galleryGrid = document.getElementById('galleryGrid');
+        for(let i = 1; i <= 35; i++) {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            // Added loading="lazy" to improve page load speed significantly
+            item.innerHTML = `
+                <img src="${i}.jpg" alt="طبق رقم ${i}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                <div class="gallery-overlay">
+                    <i class="fas fa-utensils"></i>
+                </div>
+            `;
+            galleryGrid.appendChild(item);
+        }
+
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(reveal => {
+            observer.observe(reveal);
+        });
+    </script>
+</body>
+</html>
